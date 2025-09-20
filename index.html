@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Love Journey 💖</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  }
+  .floating {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    font-size: 20px;
+    animation: float linear infinite;
+    z-index: 1;
+  }
+  @keyframes float {
+    0% { transform: translateY(110vh) scale(0.5); opacity:0; }
+    20% { opacity:1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity:0; }
+  }
+  .page {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    text-align: center;
+    z-index: 2;
+  }
+  .page.active {
+    display: flex;
+    animation: fadeIn 1s ease forwards;
+  }
+  h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+  }
+  p {
+    font-size: 1.2rem;
+    color: #fff;
+    max-width: 80%;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.3);
+  }
+  button {
+    padding: 12px 28px;
+    border: none;
+    background: #fff;
+    color: #ff2d55;
+    font-size: 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+  }
+  button:hover { transform: scale(1.08); }
+  @keyframes fadeIn {
+    from { opacity:0; transform: scale(0.8);}
+    to { opacity:1; transform: scale(1);}
+  }
+  .glow {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 10px #ff2d55, 0 0 20px #ff2d55, 0 0 40px #ff2d55;
+    animation: pulse 2s infinite alternate;
+  }
+  @keyframes pulse {
+    from { text-shadow: 0 0 15px #ff2d55, 0 0 30px #ff2d55; }
+    to { text-shadow: 0 0 30px #ff99cc, 0 0 60px #ff2d55; }
+  }
+  /* Responsive */
+  @media screen and (max-width: 700px){
+    h1 { font-size: 2rem; }
+    .glow { font-size: 2.2rem; }
+    img { max-width:95%; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+const symbols = ["❤","✨","💖","🌸","⭐"];
+for(let i=0; i<25; i++){
+  let elem = document.createElement("div");
+  elem.classList.add("floating");
+  elem.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+  elem.style.left = Math.random()*100 + "vw";
+  elem.style.animationDuration = (Math.random()*6+5) + "s";
+  elem.style.fontSize = (Math.random()*25+15) + "px";
+  document.body.appendChild(elem);
+}
+</script>
+
+<div class="page active" id="page1">
+  <h1>Hello mumma♥️🐥</h1>
+  <p>dekho nonnu ne apke liye kya banaya hai aap button dabao or dekho🐥🌸</p>
+  <button onclick="nextPage(2)">Next ✨</button>
+</div>
+<div class="page" id="page2">
+  <h1>🌹ye mere baby ke liye🌹</h1>
+  <p>Aap duniya ki sabse acchi wifeyy ho😚 or mumma bhi aap mera na bohot khyal rakhte ho bestt mumma🐥♥️ alabu mumma♥️🐥</p>
+  <button onclick="nextPage(3)">Next 🎁</button>
+</div>
+<div class="page" id="page3">
+  <h1>🧸mera golgappa😂🫶🏻</h1>
+  <p> man krta hai ki aapko hug kre rahu puri zindgi 🫂 Meri zindgi ho aap ap ho to me hu 😌💗</p>
+  <button onclick="nextPage(4)">Next 💖</button>
+</div>
+<div class="page" id="page4">
+  <h1>💓 Final Surprise</h1>
+  <p> I want to be your baby always 🥺aap mujhe kabhi nahi chhodoge na vada kro 🥺🐥
+bahar ake promise Krna nonu se 🥺</p>
+  <button onclick="finale()">See Magic ✨</button>
+</div>
+
+<script>
+  function nextPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+  }
+
+  function finale() {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const final = document.createElement("div");
+    final.className = "page active";
+    final.innerHTML = `
+      <h1 class="glow">💖♥️ I Love You wifeyyy till my last breath jaanu.I am nothing without you baby 🥺🫶🏻💖</h1>
+      <p style="font-size:1.3rem; color:#fff; text-shadow:2px 2px 10px rgba(0,0,0,0.4);">
+        You are my today, tomorrow, and every heartbeat 💕
+      </p>
+    `;
+    document.body.appendChild(final);
+    setInterval(rainMagic, 400);
+  }
+
+  function rainMagic() {
+    const symbols = ["💖","❤","✨","🌸","⭐"];
+    const elem = document.createElement("div");
+    elem.classList.add("floating");
+    elem.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+    elem.style.left = Math.random()*100 + "vw";
+    elem.style.animationDuration = (Math.random()*3+3) + "s";
+    elem.style.fontSize = (Math.random()*30+20) + "px";
+    document.body.appendChild(elem);
+    setTimeout(() => { elem.remove(); }, 6000);
+  }
+</script>
+
+</body>
+</html>
